@@ -43,7 +43,7 @@ export type World = {
 
 let calls = 0
 
-export function worldOf(given: { files?: Record<string, string>; git?: Git | null; store?: Record<string, unknown>; interactive?: boolean; options?: Record<string, unknown>; session?: string } = {}): World {
+export function worldOf(given: { files?: Record<string, string>; git?: Git | null; store?: Record<string, unknown>; interactive?: boolean; options?: Record<string, unknown>; session?: string; data?: string } = {}): World {
   const files = new Map(Object.entries(given.files ?? {}))
   if (given.store) files.set(DATA + '/settings.json', JSON.stringify(given.store))
   const session = given.session ?? SESSION_ID
@@ -62,7 +62,7 @@ export function worldOf(given: { files?: Record<string, string>; git?: Git | nul
     },
     interactive: given.interactive ?? true,
     project: ROOT,
-    data: DATA,
+    data: given.data ?? DATA,
     session,
     useRoot: () => undefined,
     exists: async (path) => (disk(), files.has(path) || isDir(path)),

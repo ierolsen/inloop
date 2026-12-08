@@ -59,6 +59,7 @@ export const en = {
   lang_kept: 'Notes already written keep the language they were written in; inloop does not translate them.',
   lang_reset: 'inloop notes are in {language} again ({source}).',
   lang_missing: 'Name a language, as in /inloop:lang Turkish or /inloop:lang de.',
+  no_store: 'Not saved: inloop has nowhere to keep a setting for all your projects, as Claude Code gave it no data folder. Add --project to keep it for this project.',
   lang_project_wins: 'This project has its own choice, {language}, which comes first here; /inloop:lang reset --project removes it.',
   lang_no_labels: 'inloop has no labels in {language} yet, so its own messages stay in English; the notes themselves are in {language}.',
   adhd_on_user: 'From now on inloop notes are written for easy reading, in all your projects: the point first, short lines, every term explained.',

@@ -57,6 +57,7 @@ export const nl: Labels = {
   lang_kept: 'Notities die al geschreven zijn, blijven in hun taal; inloop vertaalt ze niet.',
   lang_reset: 'De inloop-notities zijn weer in {language} ({source}).',
   lang_missing: 'Noem een taal, bijvoorbeeld /inloop:lang Turkish of /inloop:lang de.',
+  no_store: 'Niet bewaard: inloop heeft geen plek voor een instelling voor al je projecten, omdat Claude Code het geen datamap gaf. Voeg --project toe om haar voor dit project te bewaren.',
   lang_project_wins: 'Dit project heeft een eigen keuze, {language}, die hier voorgaat; /inloop:lang reset --project haalt die weg.',
   lang_no_labels: 'inloop heeft nog geen teksten in {language}, dus de eigen meldingen blijven Engels; de notities zelf zijn in {language}.',
   adhd_on_user: 'Vanaf nu zijn inloop-notities in al je projecten makkelijk leesbaar geschreven: de kern eerst, korte regels, elke term uitgelegd.',

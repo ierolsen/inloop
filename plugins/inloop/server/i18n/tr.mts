@@ -58,6 +58,7 @@ export const tr: Labels = {
   lang_kept: 'Daha önce yazılmış notlar yazıldıkları dilde kalır; inloop onları çevirmez.',
   lang_reset: 'inloop notlarının dili yeniden {language} ({source}).',
   lang_missing: 'Bir dil adı gerekiyor; örneğin /inloop:lang Turkish ya da /inloop:lang de.',
+  no_store: 'Kaydedilmedi: Claude Code inloop\'a bir veri klasörü vermediği için tüm projeler için bir ayarı saklayacak yer yok. Bu projede saklamak için --project ekle.',
   lang_project_wins: 'Bu projenin kendi seçimi var ({language}) ve burada o geçerli; /inloop:lang reset --project onu kaldırır.',
   lang_no_labels: 'inloop\'un arayüzü henüz {language} değil, İngilizce kalıyor; notlar {language} yazılır.',
   adhd_on_user: 'inloop notları bundan sonra tüm projelerde kolay okunacak biçimde yazılacak: önce asıl nokta, kısa satırlar, her terim açıklanır.',

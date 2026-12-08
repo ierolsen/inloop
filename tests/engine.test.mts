@@ -156,6 +156,18 @@ test('/inloop:lang and /inloop:tags change the note tool\'s description, for all
   expect(await w.command('fly')).toStartWith('inloop has no command "fly".\ninloop commands:')
 })
 
+test('with no data folder, a setting for all projects says it was not saved; one for the project is kept', async () => {
+  const w = await started({ data: '' })
+  expect(await w.command('lang de')).toBe('Not saved: inloop has nowhere to keep a setting for all your projects, as Claude Code gave it no data folder. Add --project to keep it for this project.')
+  expect(await w.command('tags summary')).toStartWith('Not saved:')
+  expect(await w.command('adhd on')).toStartWith('Not saved:')
+  expect(w.instructions()).toContain('Language: write every text field in English')
+  expect(w.changes).toBe(0)
+  expect(await w.command('lang de --project')).toStartWith('Sprache der inloop-Notizen ab jetzt, in diesem Projekt: Deutsch.')
+  expect(await w.command('lang reset')).toBe('inloop notes are in English again (default).')
+  expect([...w.files.keys()].sort()).toEqual([ROOT + '/.inloop/.gitignore', ROOT + '/.inloop/config.json'])
+})
+
 test('/inloop:off takes the tools away and stops the capture for this session; /inloop:on brings them back', async () => {
   const w = await started()
   // while inloop is on, each prompt gets one line beside it that asks for the note

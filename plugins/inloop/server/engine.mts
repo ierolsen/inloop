@@ -239,10 +239,12 @@ async function loadSettings() {
 
 // Sets (or, with null, removes) one setting for this project or across projects, then reloads them.
 // Tags replaced the "level" and "detail" of earlier versions: setting or clearing tags clears those.
-async function setSetting(key: 'language' | 'tags' | 'adhd', value: string | null, project: boolean) {
+// False when a setting across projects has nowhere to go: Claude Code passed no data folder.
+async function setSetting(key: 'language' | 'tags' | 'adhd', value: string | null, project: boolean): Promise<boolean> {
   const before = JSON.stringify(tools())
   const keys = key === 'tags' ? ['tags', 'level', 'detail'] : [key]
   const path = project ? root + '/' + CONFIG : userFile()
+  if (!path) return value === null
   const current = await readJson(path)
   if (value !== null || keys.some((k) => k in current)) {
     for (const k of keys) delete current[k]
@@ -253,6 +255,7 @@ async function setSetting(key: 'language' | 'tags' | 'adhd', value: string | nul
   await loadSettings()
   // Claude Code fetches the tools again only when what they say changed
   if (JSON.stringify(tools()) !== before) changed()
+  return true
 }
 
 // ---- git: the baseline and the changes outside the edit tools ---------------------------------
@@ -1261,7 +1264,7 @@ async function run(command: string, argText: string): Promise<string> {
     }
     const lang = parseLanguage(value)
     if (!lang) return l.lang_missing
-    await setSetting('language', lang.code ?? lang.english, project)
+    if (!(await setSetting('language', lang.code ?? lang.english, project))) return l.no_store
     const after = labels(settings.language.code)
     const ui = settings.language.code
     const said = [say(project ? after.lang_project : after.lang_user, { language: nameOf(lang, ui) })]
@@ -1279,7 +1282,7 @@ async function run(command: string, argText: string): Promise<string> {
     }
     const chosen = parseTags(value)
     if (!chosen) return l.tags_bad + '\n' + tagList(l)
-    await setSetting('tags', chosen.join(','), project)
+    if (!(await setSetting('tags', chosen.join(','), project))) return l.no_store
     const said = [say(project ? l.tags_project : l.tags_user, { tags: tagsName(chosen) })]
     if (!project && settings.tags.source === 'project') said.push(say(l.tags_project_wins, { tags: tagsName(settings.tags.value) }))
     return said.join('\n')
@@ -1293,7 +1296,7 @@ async function run(command: string, argText: string): Promise<string> {
     }
     const wanted = parseAdhd(value)
     if (wanted === null) return l.adhd_bad
-    await setSetting('adhd', wanted ? 'on' : 'off', project)
+    if (!(await setSetting('adhd', wanted ? 'on' : 'off', project))) return l.no_store
     const after = labels(settings.language.code)
     const said = [project ? (wanted ? after.adhd_on_project : after.adhd_off_project) : (wanted ? after.adhd_on_user : after.adhd_off_user)]
     if (!project && settings.adhd.source === 'project') said.push(say(after.adhd_project_wins, { state: settings.adhd.value ? after.state_on : after.state_off }))

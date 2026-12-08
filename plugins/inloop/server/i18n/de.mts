@@ -57,6 +57,7 @@ export const de: Labels = {
   lang_kept: 'Schon geschriebene Notizen bleiben in ihrer Sprache; inloop übersetzt sie nicht.',
   lang_reset: 'Sprache der inloop-Notizen ist wieder {language} ({source}).',
   lang_missing: 'Bitte eine Sprache angeben, etwa /inloop:lang Turkish oder /inloop:lang de.',
+  no_store: 'Nicht gespeichert: inloop hat keinen Ort für eine Einstellung für alle Projekte, da Claude Code ihm keinen Datenordner gegeben hat. Mit --project gilt sie für dieses Projekt.',
   lang_project_wins: 'Dieses Projekt hat eine eigene Wahl, {language}, die hier Vorrang hat; /inloop:lang reset --project entfernt sie.',
   lang_no_labels: 'inloop hat noch keine Texte auf {language}, daher bleiben seine eigenen Meldungen englisch; die Notizen selbst sind auf {language}.',
   adhd_on_user: 'Ab jetzt sind inloop-Notizen in allen Projekten leicht lesbar geschrieben: das Wichtigste zuerst, kurze Zeilen, jeder Begriff erklärt.',
