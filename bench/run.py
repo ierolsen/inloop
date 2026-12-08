@@ -31,6 +31,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PLUGIN = HERE.parent / 'plugins' / 'inloop'
+INLOOP_TOOLS = ['mcp__plugin_inloop_inloop__note', 'mcp__plugin_inloop_inloop__recap']
 LIMIT_WORDS = ('hit your session limit', 'usage limit', 'rate limit', 'credit balance is too low')
 stop = threading.Event()  # set when the account runs out: the runs not started yet are skipped
 
@@ -102,8 +103,11 @@ def one(task, fixture, mode, repeat, tools, args):
     if stop.is_set():
         return None
     work, base = prepare(task, fixture, mode, args)
+    # inloop's two tools are MCP tools, which ask for permission like any other: claude -p has
+    # nobody to ask, so they are allowed here, as a person would allow them once
+    allowed = [*tools, *(INLOOP_TOOLS if mode != 'off' else [])]
     argv = ['claude', '-p', task['prompt'], '--output-format', 'json', '--permission-mode', 'acceptEdits',
-            '--max-budget-usd', str(args.max_cost), '--allowedTools', *tools]
+            '--max-budget-usd', str(args.max_cost), '--allowedTools', *allowed]
     if mode != 'off':
         argv += ['--plugin-dir', str(PLUGIN)]
     if args.model:

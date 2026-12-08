@@ -7,14 +7,19 @@ they cost tokens and time. This folder measures how much, so the number can be s
 
 | Part | What it is | How it is billed |
 |---|---|---|
-| Instructions | inloop's section of the system prompt: about 700 tokens with `summary`, 1,000 with `review`, 1,300 with `all` | Sent with every request, read from the prompt cache after the first one |
-| Tool definitions | the `note` and `recap` tools: about 1,300 tokens with `summary`, 1,500 with `review`, 1,900 with `all` | The same as the instructions |
+| Instructions | inloop's MCP server instructions: about 450 tokens, the same for every setting | Sent with every request, read from the prompt cache after the first one |
+| Tool definitions | the `note` and `recap` tools, whose descriptions carry the language, the tags and the ADHD form: about 2,600 tokens with `summary`, 3,400 with `review`, 4,200 with `all` | The same as the instructions |
+| Reminder | one line beside each of your prompts while inloop is on: about 35 tokens | Input tokens, once per prompt; it stays in the conversation like the prompt |
 | Notes and recaps | what Claude writes into them | Output tokens, the most expensive kind; grows with the size of the change |
 | Behavior | with notes to write, Claude may read or check a little more | Included in the totals below |
 | Send-backs | a note with a word-for-word translation of a term goes back once | Output tokens |
 
 The review page, sharing, blame and the explorer are built on your computer without the model, so
-they cost nothing.
+they cost nothing, and so do the `/inloop:*` commands.
+
+The tool numbers are Claude Code's own count (`/context`, Claude Code 2.1.339), in a session with
+English notes; Turkish notes in the ADHD form with `all` come to about 5,000. Version 0.1.1 sent
+about the same: about 3,800 tokens in all with `review`, counted the same way.
 
 Live notes cost by how much code changes, not by how large the codebase is. `/inloop:onboard` and
 `/inloop:annotate` are different: they read code, so their cost grows with how much of the codebase
@@ -23,7 +28,7 @@ they read.
 ## How it is measured
 
 `run.py` runs the same task from the same code with inloop off (not loaded) and with each tag, and
-records:
+records (inloop's two tools are allowed for the run, as `claude -p` has nobody to ask):
 
 - from Claude Code (`claude -p --output-format json`): the cost at list price, input, cache and
   output tokens, the number of turns, the time;
@@ -66,6 +71,7 @@ general.
   against the plan's usage limits instead.
 
 Results are in `results/`, one folder per run of the suite, with every run in `runs.json` and the
-tables in `report.md`. The `summary` and `review` runs in `results/2026-10-30-pilot` were measured
+tables in `report.md`. `results/2026-10-30-pilot` was measured with inloop 0.1.0, which gave Claude
+its instructions in a section of the system prompt; its `summary` and `review` runs were measured
 before the tools kept the item fields of the parts a tag leaves out, which added about 340 tokens
 per request with `summary` and 200 with `review`, read from the cache.
