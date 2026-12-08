@@ -1,8 +1,8 @@
 {
   "name": "inloop",
   "displayName": "inloop",
-  "version": "0.1.1",
-  "description": "Stay in the loop with the code your agent writes. Before each change Claude writes a short, structured note: what it does, why, its parameters and why each new class or function exists. You read the notes live while Claude works and later as a review page, in the language you choose.",
+  "version": "0.2.0",
+  "description": "Stay in the loop with the code your agent writes. Before each change Claude writes a short, structured note: what it does, why, its parameters and why each new class or function exists. You see the notes in the transcript while Claude works and later on a review page, in the language you choose.",
   "author": {
     "name": "Erol Sen",
     "url": "https://erolsen.dev"
@@ -18,9 +18,15 @@
     "explain",
     "agents",
     "learning",
-    "mod",
+    "mcp",
     "i18n"
   ],
+  "network": {
+    "hosts": [
+      "github.com",
+      "api.github.com"
+    ]
+  },
   "userConfig": {
     "language": {
       "type": "string",

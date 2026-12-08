@@ -1,6 +1,6 @@
 ---
 name: onboard
-description: Onboard a developer who is new to this codebase. Claude reads the project, without changing it, and walks the person through it as inloop notes and a guide - what the system does, its parts, its main flows from entry point to end, the files to read in order, how to run and test it, its conventions, its domain terms, questions to check understanding and first tasks - shown with /inloop explain.
+description: "Onboard a developer who is new to this codebase. Claude reads the project, without changing it, and walks the person through it as inloop notes and a guide: what the system does, its parts, its main flows from entry point to end, the files to read in order, how to run and test it, its conventions, its domain terms, questions to check understanding and first tasks. /inloop:explain shows them."
 argument-hint: [folder or file to focus on]
 disable-model-invocation: true
 ---
@@ -11,9 +11,11 @@ The user has just joined the team that owns this code and has to work in it. You
 them from knowing nothing about it to being able to make a first change safely. Focus: $ARGUMENTS
 (when nothing is named, the whole project).
 
-Write everything as inloop notes (`mcp__inloop__note`, each with `"source": "reconstructed"`) and
-end with one guide (`mcp__inloop__recap`). They appear in the transcript as cards and in
-`/inloop explain`, where each note sits beside the code it explains. Do not change any file.
+Write everything as inloop notes (`mcp__plugin_inloop_inloop__note`, each with
+`"source": "reconstructed"`) and end with one guide (`mcp__plugin_inloop_inloop__recap`). They
+appear in the transcript and in `/inloop:explain`, where each note sits beside the code it
+explains. Do not change any file. When the note tool is not in your tools, inloop is off in this
+session: tell the user that `/inloop:on` turns it on, and stop.
 
 The user's tags may leave some fields out of everyday notes, and the note and recap tools then
 mark those "Only when an inloop skill asks". This skill asks for every field named below: fill
@@ -21,9 +23,8 @@ them, with the item fields the tools list.
 
 ## Language
 
-Write in the language the inloop instructions in your system prompt name; when there are none,
-in ${user_config.language}. Write like a developer who speaks that language explaining code to a
-new colleague: its sentences, every technical word in the form developers use, which is usually
+Write in the language the note tool's description names, like a developer who speaks that
+language explaining code to a new colleague: its sentences, every technical word in the form developers use, which is usually
 English, and the domain's own words explained in `terms`. Keep code, names and paths exactly as
 they are.
 
@@ -66,7 +67,7 @@ document, a comment, a commit message or a test states the reason.
 
 ## 3. The guide
 
-Call `mcp__inloop__recap` once, at the end, with:
+Call `mcp__plugin_inloop_inloop__recap` once, at the end, with:
 
 - `overview`: the project in a few sentences, as you would say it on someone's first day.
 - `reading_order`: the learning path, file by file, each with why to read it at that point. Start
@@ -86,6 +87,7 @@ Never put secrets, tokens or passwords in a note or the guide, even when the cod
 
 ## Finish
 
-Tell the user, in one or two sentences, that `/inloop explain` opens the guide: the overview, the
+Tell the user, in one or two sentences, that `/inloop:explain` opens the guide: the overview, the
 reading path, setup, conventions, the questions and first tasks, and every note beside its code;
-and that `/inloop onboard` makes inloop explain each later change for someone new to the codebase.
+and that `/inloop:tags onboarding --project` makes inloop explain each later change in this
+project for someone new to the codebase.

@@ -12,9 +12,10 @@ The user wants to understand this code, which already exists: $ARGUMENTS
 If nothing is named, ask what to explain: a file, a folder, a function or class, a commit range,
 or the edits the review page lists without a note.
 
-Write what you find as inloop notes with the `mcp__inloop__note` tool, each with
-`"source": "reconstructed"`, so they appear on the review page (`/inloop review`) and in the
-transcript as cards. Do not change any file while explaining.
+Write what you find as inloop notes with the `mcp__plugin_inloop_inloop__note` tool, each with
+`"source": "reconstructed"`, so they appear on the review page (`/inloop:review`) and in the
+transcript. Do not change any file while explaining. When the note tool is not in your tools,
+inloop is off in this session: tell the user that `/inloop:on` turns it on, and stop.
 
 The user's tags may leave some fields out of everyday notes, and the note and recap tools then
 mark those "Only when an inloop skill asks". This skill asks for every field named below: fill
@@ -22,9 +23,8 @@ them, with the item fields the tools list.
 
 ## Language
 
-Write the notes in the language the inloop instructions in your system prompt name. When there
-are no inloop instructions (inloop is off in this session), write them in ${user_config.language}.
-Keep code, names and paths as they are in the code.
+Write the notes in the language the note tool's description names. Keep code, names and paths as
+they are in the code.
 
 Write like a developer who speaks that language explaining code to a colleague: its sentences, with
 every technical word in the form developers use, which is usually English (in Turkish, for example,
@@ -42,7 +42,7 @@ Explain a term in `terms` instead of translating it.
 - **A function or class:** one note, with every parameter worth explaining and what calls it.
 - **A commit range** (for example `HEAD~5..HEAD`, or a branch name): read `git log` and `git show`
   for the range and write one note per commit, oldest first, with `commit` set to that commit's
-  hash, so the review shows the note beside that commit's code (`/inloop review HEAD~5..`).
+  hash, so the review shows the note beside that commit's code (`/inloop:review HEAD~5..`).
 - **Edits without a note:** read them from the newest log in `.inloop/log/`, and write one note
   per edit from its diff and the code around it.
 
@@ -75,7 +75,7 @@ Never put secrets, tokens or passwords in a note, even when the code holds them.
 
 ## Finish
 
-Call `mcp__inloop__recap` once: an overview, the order to read the files in and why, the files
-grouped by role, and what the user should check by hand. Then tell the user that
-`/inloop explain <path>` shows the notes beside the code as it stands, and `/inloop review <range>`
-shows them commit by commit for the commits you explained.
+Call `mcp__plugin_inloop_inloop__recap` once: an overview, the order to read the files in and
+why, the files grouped by role, and what the user should check by hand. Then tell the user that
+`/inloop:explain <path>` shows the notes beside the code as it stands, and
+`/inloop:review <range>` shows them commit by commit for the commits you explained.

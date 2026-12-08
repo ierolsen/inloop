@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "inloop": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/start.mjs",
+        "--data",
+        "${CLAUDE_PLUGIN_DATA}",
+        "--project",
+        "${CLAUDE_PROJECT_DIR}",
+        "--language",
+        "${user_config.language}",
+        "--tags",
+        "${user_config.tags}",
+        "--adhd",
+        "${user_config.adhd}"
+      ],
+      "env": {
+        "GIT_TERMINAL_PROMPT": "0",
+        "GH_PROMPT_DISABLED": "1",
+        "GH_NO_UPDATE_NOTIFIER": "1"
+      },
+      "alwaysLoad": true
+    }
+  }
+}

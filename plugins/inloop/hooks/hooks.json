@@ -1,4 +1,146 @@
 {
-  "description": "inloop: a note for every change, the edits it covers, a live view and a review page",
-  "modules": ["./register.ts"]
+  "description": "inloop: records each edit, commit and turn for the review page, and answers the /inloop:* commands. Every hook calls inloop's own MCP server and returns no decision: none allows, blocks or changes a tool call or a prompt.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "hook",
+            "input": {
+              "event": "prompt",
+              "session": "${session_id}",
+              "turn": "${prompt_id}"
+            },
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_inloop_inloop__note|mcp__plugin_inloop_inloop__recap",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "hook",
+            "input": {
+              "event": "pre-note",
+              "session": "${session_id}",
+              "id": "${tool_use_id}",
+              "agent": "${agent_id}"
+            },
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "hook",
+            "input": {
+              "event": "pre-edit",
+              "session": "${session_id}",
+              "id": "${tool_use_id}",
+              "agent": "${agent_id}",
+              "tool": "${tool_name}",
+              "path": "${tool_input.file_path}",
+              "notebook": "${tool_input.notebook_path}"
+            },
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "hook",
+            "input": {
+              "event": "post-edit",
+              "session": "${session_id}",
+              "id": "${tool_use_id}"
+            },
+            "timeout": 30
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "hook",
+            "input": {
+              "event": "shell",
+              "session": "${session_id}"
+            },
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "hook",
+            "input": {
+              "event": "edit-failed",
+              "session": "${session_id}",
+              "id": "${tool_use_id}"
+            },
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "hook",
+            "input": {
+              "event": "stop",
+              "session": "${session_id}"
+            },
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "UserPromptExpansion": [
+      {
+        "matcher": "^inloop:(status|review|explain|share|tags|lang|adhd|on|off|help)$",
+        "hooks": [
+          {
+            "type": "mcp_tool",
+            "server": "plugin:inloop:inloop",
+            "tool": "command",
+            "input": {
+              "name": "${command_name}",
+              "args": "${command_args}",
+              "session": "${session_id}"
+            },
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
 }
