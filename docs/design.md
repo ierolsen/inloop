@@ -213,10 +213,12 @@ instead of waiting for a password.
 
 ### What the person sees while Claude works
 
-- A note is the note tool's own call in the transcript, as Claude Code shows any MCP tool's call:
-  its fields, and inloop's answer ("note 1 saved", or what to reword). The 0.1 cards, which drew
-  the note's `tldr` first, needed a mod; Claude Code's own row for each edit still sits right
-  under the note.
+- A note is the note tool's own call in the transcript, which Claude Code shows as it shows any
+  MCP tool's call: a collapsed row, "Called plugin:inloop:inloop", that ctrl+o opens to the note's
+  fields and inloop's answer ("note 1 saved", or what to reword). The permission question before
+  the first note shows the whole note. The 0.1 cards, which drew the note's `tldr` first and
+  stayed open, needed a mod. Claude Code's own row for each edit still sits right under the note,
+  and the review page is where the notes are read in full.
 - At the end of a turn that changed something, the `Stop` hook returns one line as a
   `systemMessage`, which Claude Code shows as "Stop says: inloop: 1 note, 1 edit. /inloop:review
   shows them."

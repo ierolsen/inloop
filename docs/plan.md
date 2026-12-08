@@ -38,8 +38,9 @@ is the same plugin without one, built from the parts the directory takes:
 - **An MCP server** (Node.js) answers `note` and `recap` and keeps the record; **`mcp_tool` hooks**
   tell it about prompts, edits, shell commands and the end of each turn; **commands** run in it
   without a model turn, now as `/inloop:review`, `/inloop:share` and the like.
-- **The cards are gone:** a note shows as the note tool's own call in the transcript, and one line
-  at the end of each turn counts the notes and edits.
+- **The cards are gone:** a note is the note tool's own call in the transcript, a collapsed row
+  that ctrl+o opens, and one line at the end of each turn counts the notes and edits; the review
+  page is where the notes are read.
 - **The settings move into the note tool's description**, refreshed in the running session when
   one changes; a line beside each prompt asks Claude for the note.
 - **`--yes` asks first:** `/inloop:share pr --yes` posts only after the person accepts it in

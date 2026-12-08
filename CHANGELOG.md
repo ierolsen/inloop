@@ -13,8 +13,8 @@ version with cards in the transcript stays in git at `v0.1.1`.
   `/inloop:tags`, `/inloop:lang`, `/inloop:adhd`, `/inloop:on`, `/inloop:off` and `/inloop:help`,
   answered by the server without a model turn. `/inloop` alone and `/inloop level`, `detail` and
   `onboard` are gone: `/inloop:tags onboarding --project` sets the onboarding tag.
-- A note shows in the transcript as the note tool's call, no longer as a card. One line at the
-  end of each turn counts its notes and edits.
+- A note shows in the transcript as the note tool's call, a collapsed row that ctrl+o opens, no
+  longer as a card. One line at the end of each turn counts its notes and edits.
 - Claude Code asks for permission the first time Claude calls the note or the recap tool, as it
   does for any MCP tool. The README says how to allow both.
 - The language, the tags and the ADHD form are in the note tool's description instead of a

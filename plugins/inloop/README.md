@@ -2,9 +2,9 @@
 
 Stay in the loop with the code your agent writes. Before each change, Claude explains it in a
 short, structured note: the point in one line, what the change does, why, why each new class or
-function exists, and the parameters that matter. You see the notes in the transcript while Claude
-works, and afterwards on a review page that browses the code like a repository, with every
-explanation next to the line it explains, in the language you choose.
+function exists, and the parameters that matter. Each note sits in the transcript right before its
+change, and afterwards you read them on a review page that browses the code like a repository,
+with every explanation next to the line it explains, in the language you choose.
 
 The full guide, a screenshot and what inloop costs are in the repository:
 https://github.com/ierolsen/inloop
@@ -39,9 +39,10 @@ Both tools only save what Claude passes them to inloop's log; they change no fil
 
 1. **Follow a change while Claude makes it.** Ask Claude, for example: "Add an
    `income_per_room` feature to `housing/features.py`, with a test." Before each edit, Claude calls
-   inloop's note tool: the call shows in the transcript with what the change does, why, and why the
-   new function exists. When the turn ends, one line counts the notes and edits. `/inloop:review`
-   then opens the work in your browser, each explanation beside the line it explains.
+   inloop's note tool with what the change does, why, and why the new function exists. Claude Code
+   shows the call as a collapsed row, "Called plugin:inloop:inloop"; ctrl+o opens it. When the turn
+   ends, one line counts the notes and edits. `/inloop:review` then opens the work in your browser,
+   each explanation beside the line it explains.
 2. **Review a pull request.** `/inloop:review pr 12` fetches pull request 12 and opens it commit by
    commit. `/inloop:share pr 12` shows the comment it would post; `/inloop:share pr 12 --yes` asks
    you to confirm, then posts it through your own `gh` login.

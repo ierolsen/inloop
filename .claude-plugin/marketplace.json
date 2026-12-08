@@ -8,7 +8,7 @@
     {
       "name": "inloop",
       "source": "./plugins/inloop",
-      "description": "A short, structured note for every change Claude makes: what it does, why, its parameters and why each new class or function exists. In the transcript while Claude works and on a review page, in the language you choose."
+      "description": "A short, structured note for every change Claude makes: what it does, why, its parameters and why each new class or function exists. Before each change in the transcript, and on a review page beside the code, in the language you choose."
     }
   ]
 }

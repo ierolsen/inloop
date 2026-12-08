@@ -2,7 +2,7 @@
   "name": "inloop",
   "displayName": "inloop",
   "version": "0.2.0",
-  "description": "Stay in the loop with the code your agent writes. Before each change Claude writes a short, structured note: what it does, why, its parameters and why each new class or function exists. You see the notes in the transcript while Claude works and later on a review page, in the language you choose.",
+  "description": "Stay in the loop with the code your agent writes. Before each change Claude writes a short, structured note: what it does, why, its parameters and why each new class or function exists. Each note sits in the transcript before its change, and you read them later on a review page that shows every explanation beside its line, in the language you choose.",
   "author": {
     "name": "Erol Sen",
     "url": "https://erolsen.dev"

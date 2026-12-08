@@ -4,18 +4,19 @@ Stay in the loop with the code your agent writes.
 
 inloop is a Claude Code plugin. Before each change, Claude explains it in a short, structured
 note: the point in one line, what the change does, why, why each new class or function exists,
-what it brings in from other files or libraries, and the parameters that matter. You see the
-notes in the transcript while Claude works, and afterwards in your browser, browsing the code like
-a repository with every explanation next to the line it explains. In your language, holding only
+what it brings in from other files or libraries, and the parameters that matter. Each note sits
+in the transcript right before its change, and afterwards you read them in your browser, browsing
+the code like a repository with every explanation next to the line it explains. In your language, holding only
 what you need it for, and in an ADHD-friendly form if you want.
 
 ![The review: a file's code with its explanations beside it, the project's files on the side](docs/review.png)
 
 ## What you get
 
-- **Notes while Claude works.** Before each change, Claude calls inloop's note tool, and the call
-  shows in the transcript right above the edit it explains. When a turn ends, one line counts its
-  notes and edits, and the edits that had none.
+- **Notes while Claude works.** Before each change, Claude calls inloop's note tool. Claude Code
+  shows the call as a collapsed row, "Called plugin:inloop:inloop", right above the edit it
+  explains, and ctrl+o opens it. When a turn ends, one line counts its notes and edits, and the
+  edits that had none.
 - **A review you browse like a repository.** `/inloop:review` opens a page in your browser: the
   files of this session's work in a tree, as on GitHub. Each file has three tabs: **Code**, the
   file as it stands with numbered explanations beside the lines they are about; **Changes**, its
