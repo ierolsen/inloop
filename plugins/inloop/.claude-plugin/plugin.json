@@ -13,6 +13,7 @@
   "supportUrl": "https://github.com/ierolsen/inloop/issues",
   "privacyPolicyUrl": "https://github.com/ierolsen/inloop/blob/main/docs/privacy.md",
   "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "code review",
     "explain",
