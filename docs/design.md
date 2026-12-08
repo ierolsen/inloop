@@ -208,8 +208,9 @@ mean shipping a key in a plugin.
 `/inloop:review pr [n]` fetches `refs/pull/<n>/head` into `refs/inloop/pr-<n>` (from the remote
 that is the pull request's repository, else from its address) and reviews the pull request's
 commits with the files as they stand at that reference. `gh` and `git` run with
-`GIT_TERMINAL_PROMPT=0` and `GH_PROMPT_DISABLED=1`, so a missing login fails with a message
-instead of waiting for a password.
+`GIT_TERMINAL_PROMPT=0` and `GH_PROMPT_DISABLED=1`, which `.mcp.json` sets in the server's
+environment and the programs inherit, so a missing login fails with a message instead of waiting
+for a password.
 
 ### What the person sees while Claude works
 

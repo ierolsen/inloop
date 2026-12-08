@@ -21,7 +21,7 @@ if (process.features && process.features.typescript) {
     if (!m || m.id === undefined || m.id === null || typeof m.method !== 'string') return
     const p = m.params || {}
     if (m.method === 'initialize') {
-      send({ id: m.id, result: { protocolVersion: p.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'inloop', version: '0.2.0' }, instructions: 'inloop is not running: ' + NEEDS } })
+      send({ id: m.id, result: { protocolVersion: p.protocolVersion || '2025-06-18', capabilities: { tools: {} }, serverInfo: { name: 'inloop', version: '0.2.1' }, instructions: 'inloop is not running: ' + NEEDS } })
     } else if (m.method === 'tools/list') {
       send({ id: m.id, result: { tools: [] } })
     } else if (m.method === 'ping') {

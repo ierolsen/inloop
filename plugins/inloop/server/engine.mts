@@ -22,7 +22,7 @@ import type { Theme } from './review/html.mts'
 import { literals, recapLiterals, sendBack } from './jargon.mts'
 import type { Host } from './host.mts'
 
-export const VERSION = '0.2.0'
+export const VERSION = '0.2.1'
 // The commands, as Claude Code names them: the plugin's name, a colon, the command file's name
 export const COMMANDS = ['status', 'review', 'explain', 'share', 'tags', 'lang', 'adhd', 'on', 'off', 'help']
 

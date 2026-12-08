@@ -1,7 +1,7 @@
 {
   "name": "inloop",
   "displayName": "inloop",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Stay in the loop with the code your agent writes. Before each change Claude writes a short, structured note: what it does, why, its parameters and why each new class or function exists. Each note sits in the transcript before its change, and you read them later on a review page that shows every explanation beside its line, in the language you choose.",
   "author": {
     "name": "Erol Sen",
@@ -44,11 +44,7 @@
     "adhd": {
       "type": "string",
       "title": "ADHD-friendly notes",
-      "description": "on: notes put the point first, use short lines and bold key words, and explain every term, symbol and parameter with an example from the code, keeping technical terms as developers say them. It changes how notes are written, not how much they explain.",
-      "options": [
-        "off",
-        "on"
-      ],
+      "description": "on or off. on: notes put the point first, use short lines and bold key words, and explain every term, symbol and parameter with an example from the code, keeping technical terms as developers say them. It changes how notes are written, not how much they explain.",
       "default": "off"
     }
   }

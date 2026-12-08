@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.1 (2026-12-08)
+
+Two findings from Anthropic's plugin directory, which it raises whoever publishes the plugin.
+
+- The ADHD setting is free text (`on` or `off`) instead of a list of two values: the directory
+  cannot check a list's values once `.mcp.json` passes the setting to the server.
+- The server no longer copies its environment into `git` and `gh`'s: they inherit it, as any
+  program does, and inloop reads no environment variable to start them. `.mcp.json` still turns
+  their password prompts off.
+- Tests keep both from coming back, and keep the manifest, the server and its fallback on one
+  version.
+
 ## 0.2.0 (2026-12-08)
 
 inloop is now a plugin without a mod, for Anthropic's plugin directory, which takes no mods. The

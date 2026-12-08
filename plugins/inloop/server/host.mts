@@ -38,12 +38,13 @@ export interface Host {
   confirm: Confirm
 }
 
-// git and gh never stop to ask for a password or a choice: the command fails instead, and says so
-const QUIET = { GIT_TERMINAL_PROMPT: '0', GH_PROMPT_DISABLED: '1', GH_NO_UPDATE_NOTIFIER: '1' }
 const BUFFER = 64 * 1024 * 1024
 
+// The programs run with the server's own environment, which inloop does not read. .mcp.json sets
+// GIT_TERMINAL_PROMPT=0 and GH_PROMPT_DISABLED=1 there, so git and gh never stop to ask for a
+// password or a choice: the command fails instead, and says so.
 function options(cwd: string, timeout: number) {
-  return { cwd, timeout, maxBuffer: BUFFER, encoding: 'utf8' as const, windowsHide: true, env: { ...process.env, ...QUIET } }
+  return { cwd, timeout, maxBuffer: BUFFER, encoding: 'utf8' as const, windowsHide: true }
 }
 
 function settle(done: (r: Ran) => void) {

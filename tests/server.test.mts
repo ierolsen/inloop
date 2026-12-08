@@ -8,6 +8,7 @@ import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { expect } from './expect.mts'
 import { createHost } from '../plugins/inloop/server/host.mts'
+import { VERSION } from '../plugins/inloop/server/engine.mts'
 
 const SERVER = new URL('../plugins/inloop/server/start.mjs', import.meta.url).pathname
 const PLUGIN = new URL('../plugins/inloop/', import.meta.url).pathname
@@ -71,7 +72,7 @@ test('the server records a session in a real repository and answers the commands
   const { repo, data, git } = scratch()
   const s = serve(t, ['--data', data, '--project', repo, '--language', '${user_config.language}', '--tags', 'review', '--adhd', 'off'])
   const init = await s.ask('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' } })
-  expect(init.result.serverInfo.name).toBe('inloop')
+  expect(init.result.serverInfo).toEqual({ name: 'inloop', version: VERSION })
   expect(init.result.capabilities).toEqual({ tools: { listChanged: true } })
   expect(init.result.instructions).toContain('`mcp__plugin_inloop_inloop__note`')
   const listed = await s.ask('tools/list')
@@ -135,6 +136,7 @@ test('on a Node.js without TypeScript support the server still connects, offers 
   const s = serve(t, ['--data', data, '--project', repo], {}, ['--no-experimental-strip-types'])
   const init = await s.ask('initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'test', version: '0' } })
   expect(init.result.instructions).toStartWith('inloop is not running: inloop needs Node.js 22.18 or later')
+  expect(init.result.serverInfo).toEqual({ name: 'inloop', version: VERSION })
   expect((await s.ask('tools/list')).result.tools).toEqual([])
   // the hooks get an empty answer, and a command says what to install
   expect(await s.call('hook', { event: 'prompt' })).toBe('{}')
@@ -177,4 +179,25 @@ test('the host writes only under .inloop/ and the data folder', async () => {
   expect((await host.git(repo, ['no-such-command'])).code).not.toBe(0)
   // the plugin folder holds no test and no build output
   expect(existsSync(join(PLUGIN, 'tests'))).toBe(false)
+})
+
+// What Anthropic's plugin directory refused in 0.2.0, kept from coming back
+test('the manifest, the server and its fallback give one version', async () => {
+  const manifest = JSON.parse(readFileSync(join(PLUGIN, '.claude-plugin/plugin.json'), 'utf8'))
+  expect(manifest.version).toBe(VERSION)
+  expect(readFileSync(SERVER, 'utf8')).toContain("version: '" + VERSION + "'")
+})
+
+test('a setting .mcp.json passes to the server is free text, with no list of allowed values', async () => {
+  const manifest = JSON.parse(readFileSync(join(PLUGIN, '.claude-plugin/plugin.json'), 'utf8'))
+  const passed = [...readFileSync(join(PLUGIN, '.mcp.json'), 'utf8').matchAll(/\$\{user_config\.(\w+)\}/g)].map((m) => m[1])
+  expect(passed).toEqual(['language', 'tags', 'adhd'])
+  for (const key of passed) expect(manifest.userConfig[key].options, key).toBe(undefined)
+})
+
+test('the host reads no environment variable: the programs it runs inherit the server\'s environment', async () => {
+  expect(readFileSync(new URL('../plugins/inloop/server/host.mts', import.meta.url), 'utf8')).not.toContain('process.env')
+  // .mcp.json turns the password prompts off in that environment
+  const env = JSON.parse(readFileSync(join(PLUGIN, '.mcp.json'), 'utf8')).mcpServers.inloop.env
+  expect(env).toEqual({ GIT_TERMINAL_PROMPT: '0', GH_PROMPT_DISABLED: '1', GH_NO_UPDATE_NOTIFIER: '1' })
 })
