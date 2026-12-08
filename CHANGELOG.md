@@ -1,5 +1,37 @@
 # Changelog
 
+## 0.2.0 (2026-12-08)
+
+inloop is now a plugin without a mod, for Anthropic's plugin directory, which takes no mods. The
+version with cards in the transcript stays in git at `v0.1.1`.
+
+- An MCP server keeps the record and answers the `note` and `recap` tools. It needs Node.js 22.18
+  or later; on an older Node.js it says so and stays off.
+- Hooks of type `mcp_tool` tell the server about each prompt, edit, shell command and the end of
+  each turn. They never allow, block or change a tool call.
+- The commands are `/inloop:status`, `/inloop:review`, `/inloop:explain`, `/inloop:share`,
+  `/inloop:tags`, `/inloop:lang`, `/inloop:adhd`, `/inloop:on`, `/inloop:off` and `/inloop:help`,
+  answered by the server without a model turn. `/inloop` alone and `/inloop level`, `detail` and
+  `onboard` are gone: `/inloop:tags onboarding --project` sets the onboarding tag.
+- A note shows in the transcript as the note tool's call, no longer as a card. One line at the
+  end of each turn counts its notes and edits.
+- Claude Code asks for permission the first time Claude calls the note or the recap tool, as it
+  does for any MCP tool. The README says how to allow both.
+- The language, the tags and the ADHD form are in the note tool's description instead of a
+  section of the system prompt, and a change reaches the running session at once. While inloop is
+  on, one line beside each prompt asks Claude for the note.
+- `/inloop:share` asks where the review goes in a Claude Code dialog. `/inloop:share pr --yes`
+  asks you to confirm before it posts, and posts nothing under `claude -p`.
+- Your settings for all projects are now kept in the plugin's data folder, so set them again with
+  `/inloop:lang`, `/inloop:tags` and `/inloop:adhd`. A project's `.inloop/config.json` and the
+  logs carry over.
+- The server writes only under `.inloop/` and the plugin's data folder, and refuses a link that
+  leads out of them. `uname` and `cmd /c start` no longer run; on Windows a page opens with
+  `explorer.exe`.
+- A request costs about what it did in 0.1.1: about 3,800 tokens of instructions and tool
+  definitions with `review`, read from the prompt cache.
+- The tests run with `node --test`, outside the plugin folder.
+
 ## 0.1.1 (2026-10-30)
 
 Changes for Anthropic's plugin directory, whose checks read a mod's code as written.

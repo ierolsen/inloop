@@ -5,14 +5,14 @@
 The first look at the review page (29 Oct) showed that it was organized around inloop's own units,
 sessions and tasks, with the code folded away. These changes followed:
 
-- **The review is commit by commit** (`/inloop review [range | all]`): each commit's reason, then
+- **The review is commit by commit** (`/inloop:review [range | all]`): each commit's reason, then
   each file's code from git with the explanations numbered beside their lines. It replaces the
   session pages and `/inloop open`.
 - **Notes say more about the code:** `tldr` (the point in one line), `uses` (what is brought in
   from other files or libraries, from where and why), `lines` (comments anchored by a piece of the
   line they explain) and `commit` (for explanations written afterwards).
 - **Commits are tracked** after every shell command and at the end of each turn.
-- **ADHD-friendly notes** (`/inloop adhd on`): a writing form, separate from the detail level.
+- **ADHD-friendly notes** (`/inloop:adhd on`): a writing form, separate from the detail level.
 - **Theme and export:** an automatic, light or dark page, `--theme` for a fixed one, print to PDF.
 - **The pane is dropped:** the cards and Claude Code's own edit rows cover watching live, and the
   review covers reading calmly.
@@ -24,13 +24,26 @@ hard to find things in. These changes followed:
 - **Five levels** replace the detail setting: `full`, `guided`, `essentials`, `design`,
   `big-picture` (`/inloop level`), with an `impact` field for the design and architecture levels.
 - **The page is a file explorer**: a tree, folder views, and Code / Changes / Why for each file.
-- **`/inloop explain [path]`** opens it on the code as it stands; the skill that writes
+- **`/inloop:explain [path]`** opens it on the code as it stands; the skill that writes
   explanations of existing code is now `/inloop:annotate`.
-- Next: sharing (`/inloop share` as a file and as a pull request comment), `/inloop review pr`,
+- Next: sharing (`/inloop:share` as a file and as a pull request comment), `/inloop:review pr`,
   and in December a share link through a secret gist.
 - **Tags replace levels** (30 Oct, Erol: "tagler önemli", token and budget friendly): `summary`,
   `review`, `learn`, `decisions`, `architecture`, `onboarding`, `all`, combinable; Claude writes only
   the parts the tags name.
+
+Anthropic's plugin directory refused 0.1.1 (December): it takes no mods. Version 0.2.0 (8 Dec)
+is the same plugin without one, built from the parts the directory takes:
+
+- **An MCP server** (Node.js) answers `note` and `recap` and keeps the record; **`mcp_tool` hooks**
+  tell it about prompts, edits, shell commands and the end of each turn; **commands** run in it
+  without a model turn, now as `/inloop:review`, `/inloop:share` and the like.
+- **The cards are gone:** a note shows as the note tool's own call in the transcript, and one line
+  at the end of each turn counts the notes and edits.
+- **The settings move into the note tool's description**, refreshed in the running session when
+  one changes; a line beside each prompt asks Claude for the note.
+- **`--yes` asks first:** `/inloop:share pr --yes` posts only after the person accepts it in
+  Claude Code's dialog.
 
 The sections below are the plan as it was approved on 29 Oct.
 
@@ -95,11 +108,11 @@ codebases.
 
 ## Later
 
-- **`/inloop map`:** a zoomable map of a codebase. A one-page overview, modules, key flows traced
+- **`/inloop:map`:** a zoomable map of a codebase. A one-page overview, modules, key flows traced
   through the code, and single symbols on demand. Ranked by entry points, references and git
   churn, and cached per file.
-- **`/inloop why <symbol>`:** why a piece of code exists. It searches inloop notes, shared agent
+- **`/inloop:why <symbol>`:** why a piece of code exists. It searches inloop notes, shared agent
   transcripts, git history and pull request discussions, docs and tests, and labels every answer
   as recorded (with its source) or inferred.
-- **`/inloop share`:** commit curated notes so teammates inherit the reasons.
+- **`/inloop:share`:** commit curated notes so teammates inherit the reasons.
 - **Also:** capture of shell-made changes, Windows checks, more languages.

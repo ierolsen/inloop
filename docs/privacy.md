@@ -16,9 +16,20 @@ says what is recorded, where it stays, and what never leaves your computer.
 
 Notes and diffs are copies of your code changes, so if your code holds personal data such as
 names or e-mail addresses, the record does too. Commit authors' names, which git gives with each
-commit, are read to build a page but not recorded or shown. `/inloop review pr` and
-`/inloop share pr` read your GitHub login only to find inloop's earlier comment; it is not
+commit, are read to build a page but not recorded or shown. `/inloop:review pr` and
+`/inloop:share pr` read your GitHub login only to find inloop's earlier comment; it is not
 recorded.
+
+## What inloop reads
+
+inloop learns about your session through its hooks, which Claude Code calls with a few fields
+each: the session's id, the prompt's id, the tool's name, the call's id, the subagent's id, and
+for an edit the file's path. No hook is given the text of your prompt or of the conversation, and
+inloop never opens the transcript. It reads the files Claude edits (before and after each edit),
+what `git` says about the project, its own settings and logs, and for the pull request commands
+what `gh` says. It reads no credentials, and of the environment only what Claude Code sets for
+it: the project's folder and the plugin's data folder (when they are not passed as arguments), the
+session's id, and how the session was started, to tell `claude -p` from a person at a screen.
 
 ## Where it stays
 
@@ -27,39 +38,40 @@ session, the review pages in `.inloop/review/`, and what you share in `.inloop/s
 `*`, so nothing in it is committed unless you change that. Deleting the folder deletes everything
 inloop recorded. A session that records nothing writes nothing.
 
-Your choice of language, tags and form across projects is kept in the plugin's own store in
-Claude Code (`/inloop lang`, `/inloop tags`, `/inloop adhd`); a project's choice is kept in
-`.inloop/config.json`.
+Your choice of language, tags and form across projects (`/inloop:lang`, `/inloop:tags`,
+`/inloop:adhd`) is kept in `settings.json` in the data folder Claude Code gives the plugin; a
+project's choice is kept in `.inloop/config.json`. inloop writes nowhere else: its server refuses
+any other path, and a link inside `.inloop/` that leads out of it.
 
 ## What leaves your computer, and when
 
-inloop's own code makes no network requests and calls no model. The mods API lists every call a
-plugin makes, and `claude plugin validate plugins/inloop` prints inloop's: files, processes (`git`,
-`gh`, the command that opens a page or a folder, and on a Mac `defaults` for `/inloop share
-mail`), the session, the plugin store and the user interface. inloop reads no environment
-variables and runs no script or shell.
+inloop's own code makes no network requests and calls no model. Every program it runs is named
+in one file, `plugins/inloop/server/host.mts`, and started directly, never through a shell: `git`,
+`gh`, the system's opener for a page or a folder (`open` on a Mac, `xdg-open` on Linux,
+`explorer.exe` on Windows), and on a Mac `defaults` for `/inloop:share mail`. inloop runs no
+script interpreter and no downloader.
 
 Only the pull request commands use the network, through your own `gh` and `git`:
 
-- **`/inloop review pr [n]`** asks `gh` about the pull request and fetches it with `git fetch`
+- **`/inloop:review pr [n]`** asks `gh` about the pull request and fetches it with `git fetch`
   into one reference of its own, `refs/inloop/pr-<n>`. It only reads.
-- **`/inloop share pr [n]`** asks `gh` about the pull request and about inloop's earlier comment
+- **`/inloop:share pr [n]`** asks `gh` about the pull request and about inloop's earlier comment
   there, writes the comment it would post to `.inloop/share/pr-<n>.md`, and sends nothing.
-  **`/inloop share pr [n] --yes`** posts that file's text as a comment, or replaces inloop's
+  **`/inloop:share pr [n] --yes`** posts that file's text as a comment, or replaces inloop's
   earlier comment, as you, with your `gh` login. It posts only when the pull request has not
-  moved since the preview, so what you read is what is sent, and only when you typed the command
-  at Claude Code's prompt: the same command from another plugin, a channel, a scheduled task or
-  `claude -p` (which Claude itself could run from a shell) is refused.
+  moved since the preview, so what you read is what is sent, and only after you accept it in a
+  Claude Code dialog that names the pull request and the file. Under `claude -p` nobody can accept
+  it, so nothing is posted.
 
 Neither command ever waits for a password: `gh` and `git` run with their prompts turned off and
 fail with a message instead.
 
-`/inloop share` writes files on your computer and sends nothing itself. On a Mac,
-`/inloop share mail` reads which app you chose for `mailto:` links from macOS's Launch Services
+`/inloop:share` writes files on your computer and sends nothing itself. On a Mac,
+`/inloop:share mail` reads which app you chose for `mailto:` links from macOS's Launch Services
 settings (`defaults export com.apple.LaunchServices/com.apple.launchservices.secure -`, Apple Mail
 when you chose none) and hands the page to that app with `open -b`, as if you had dropped the file
 on it: the app opens a new message with the page attached, and you choose who gets it and send it.
-When that app is a browser (web mail), inloop only shows the file. `/inloop share copy` selects
+When that app is a browser (web mail), inloop only shows the file. `/inloop:share copy` selects
 the page in Finder, so you can copy it (Cmd+C) and paste it into Slack, Teams or a chat. Elsewhere
 both show the file in your file manager instead. The review page is a single HTML file. It
 loads no fonts, scripts, images or styles from anywhere, and its Content-Security-Policy forbids
