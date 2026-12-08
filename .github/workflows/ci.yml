@@ -11,18 +11,27 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # the oldest Node.js inloop's server runs on, and the current one
+        node: ['22.18', '24']
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22
+          node-version: ${{ matrix.node }}
+      - name: Test
+        run: node --test 'tests/*.test.mts'
+      - name: Types
+        run: |
+          npm install --no-save --no-package-lock typescript@5 @types/node@24
+          npx tsc -p .
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
       - name: Validate the plugin and the marketplace
         run: |
           claude plugin validate --strict plugins/inloop
+          claude plugin validate --strict --profile directory plugins/inloop
           claude plugin validate --strict .
-      - name: Test
-        run: claude plugin test plugins/inloop
       - name: No em-dashes
-        run: "! grep -rn $'\\u2014' --include='*.ts' --include='*.md' --include='*.json' --include='*.yml' ."
+        run: "! grep -rn $'\\u2014' --exclude-dir=node_modules --exclude-dir=.git --include='*.mts' --include='*.mjs' --include='*.md' --include='*.json' --include='*.yml' ."
