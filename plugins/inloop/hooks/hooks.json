@@ -1,5 +1,5 @@
 {
-  "description": "inloop: records each edit, commit and turn for the review page, and answers the /inloop:* commands. Every hook calls inloop's own MCP server and returns no decision: none allows, blocks or changes a tool call or a prompt.",
+  "description": "inloop: records each edit, commit and turn for the review page, and answers the /inloop:* commands. Every hook calls inloop's own MCP server and passes it ids and paths, never the prompt or the transcript. No hook allows, blocks or changes a tool call. While inloop is on, the prompt hook adds one fixed line beside each prompt that asks Claude to write the note before each change, and the Stop hook shows one line counting the turn's notes and edits. A /inloop:* command is answered by the server and ends without a model turn.",
   "hooks": {
     "UserPromptSubmit": [
       {
