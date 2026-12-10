@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.1 (2026-12-08)
+## 0.2.1 (2026-12-10)
 
 Two findings from Anthropic's plugin directory, which it raises whoever publishes the plugin.
 
